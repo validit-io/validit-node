@@ -25,4 +25,4 @@
 
 O SDK será de **código disponível, não aberto**, sob a mesma licença do SDK Go: ler o código e usá-lo para integrar a sua aplicação à validit são permitidos; modificar, redistribuir, vender ou usar para criar serviço concorrente, não. Texto completo em [LICENSE](LICENSE).
 
-<sub>© 2026 validit. Todos os direitos reservados.</sub>
+<sub>© 2026 Cadu Bezerra ([@ocadubezerra](https://github.com/ocadubezerra)). Todos os direitos reservados. validit é marca de seu titular.</sub>
