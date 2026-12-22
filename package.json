@@ -1,0 +1,64 @@
+{
+  "name": "@validit/node",
+  "version": "0.1.0",
+  "description": "SDK de servidor da API da validit para Node.js: verificações, fluxos, sandbox e verificação de webhooks",
+  "keywords": [
+    "validit",
+    "kyc",
+    "verificação de identidade",
+    "webhooks",
+    "standard-webhooks"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/validit-io/validit-node.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "smoke": "node test/smoke/smoke.mjs && node test/smoke/smoke.cjs",
+    "ci": "pnpm run typecheck && pnpm run build && pnpm test && pnpm run smoke && pnpm run check-pack",
+    "check-pack": "node scripts/check-pack.mjs",
+    "prepublishOnly": "pnpm run ci"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  },
+  "homepage": "https://validit.io"
+}

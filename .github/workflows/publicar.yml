@@ -1,0 +1,30 @@
+# Publica no npm a versão da etiqueta (v0.1.0), com o selo de origem. Precisa de um "trusted publisher" configurado no npm para
+# este repositório e este arquivo: nenhum token fica guardado aqui. Roda nas máquinas do GitHub, que o npm exige.
+name: publicar
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: A etiqueta é a versão do pacote
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run ci
+      - run: npm publish --ignore-scripts
