@@ -19,7 +19,7 @@
 </p>
 
 > [!NOTE]
-> A API v1 está em **prévia fechada**. O acesso ao sandbox é liberado pelo time em [fale conosco](https://validit.io/contato/). O pacote ainda não está no npm: a primeira versão sai em seguida.
+> A API v1 está em **prévia fechada**. O acesso ao sandbox é liberado pelo time em [fale conosco](https://validit.io/contato/).
 
 **A chave secreta fica só no servidor.** Nunca a coloque no navegador nem em aplicativo móvel.
 
