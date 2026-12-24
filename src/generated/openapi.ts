@@ -288,7 +288,7 @@ export interface components {
     schemas: {
         Check: {
             codes?: string[];
-            /** @description Non-personal facts of the check, such as `qr_present`; for the token of the new identity card (CIN), `qr_signature` (`valid` or `invalid`) and `qr_cpf_matches`/`qr_birth_matches` (`yes` or `no`), observed only: they change no status and add no reason. And `expiry` (a date or `indefinite`). Keys that start with `shadow.` are internal measurements and are never answered. `document_pixel` adds `score`, `signals`, `fields` (identity fields under a flagged region), `skipped` (`signal:why`), and `media_id` with `heatmap=available` when a heat map can be read. */
+            /** @description Non-personal facts of the check, such as `qr_present`; for the signed code of a new identity card (CIN) or of a driving licence (CNH), `qr_format` (`cin` or `cnh`), `qr_signature` (`valid`, `invalid`, `out_of_period`, or `unconfirmed` for older licences whose key we have not confirmed on a real card) and `qr_cpf_matches`/`qr_birth_matches`/`qr_number_matches` (`yes` or `no`), observed only: they change no status and add no reason. And `expiry` (a date or `indefinite`). Keys that start with `shadow.` are internal measurements and are never answered. `document_pixel` adds `score`, `signals`, `fields` (identity fields under a flagged region), `skipped` (`signal:why`), and `media_id` with `heatmap=available` when a heat map can be read. */
             fields?: {
                 [key: string]: string;
             };
@@ -412,6 +412,8 @@ export interface components {
         Flow: {
             /** Format: date-time */
             created_at: string;
+            /** @description What the flow is for, written by its team; absent when empty. */
+            description?: string;
             draft: components["schemas"]["FlowDocument"];
             /** @description Send as If-Match when saving the draft. */
             draft_etag: string;
@@ -453,6 +455,11 @@ export interface components {
             /** @description Branch only; the node taken when no case matches. */
             else?: string;
             id: string;
+            /**
+             * @description document only, on a step that accepts `cnh` or `cin` and takes the back side. `optional` (default): when the issuer's signature over the document's data holds (the signed QR code of the CNH or the CIN, or the traffic department's signature over the PDF of the digital CNH), the check `document_signature` says so. `required`: a document whose signature is missing, does not hold or signs other data goes to review; nobody is declined for it. The signature proves the document was issued with that data, not the situation of the CPF or of the licence today.
+             * @enum {string}
+             */
+            issuer_signature?: "optional" | "required";
             /** @description address_proof only: how old the bill may be, in days (default 90). An older one goes to review. */
             max_age_days?: number;
             next?: string;
@@ -505,7 +512,7 @@ export interface components {
         };
         GateItem: {
             detail?: string;
-            /** @description terms_accepted, privacy_url, cnpj_valid, capture_origins, webhook_acknowledged, analyst_with_2fa, legal_representative_verified. */
+            /** @description terms_accepted, privacy_url, cnpj_valid (or registration_number for a company registered outside Brazil), capture_origins, webhook_acknowledged, analyst_with_2fa, legal_representative_verified, platform_open. */
             item: string;
             passed: boolean;
         };
@@ -579,6 +586,11 @@ export interface components {
         Step: {
             /** @description Accepted documents. `passport` (any country, ICAO 9303 machine readable zone on the data page) has a single side: a step that accepts it takes `sides: [front]`, the data page. `id_card` (identity card or residence permit of another country with an ICAO 9303 TD1 or TD2 machine readable zone, on the back) takes no other document type and `sides: [front, back]`. */
             document_types?: ("cnh" | "rg" | "cin" | "passport" | "id_card")[];
+            /**
+             * @description document only, on a step that accepts `cnh` or `cin` and takes the back side. `optional` (default): when the issuer's signature over the document's data holds (the signed QR code of the CNH or the CIN, or the traffic department's signature over the PDF of the digital CNH), the check `document_signature` says so. `required`: a document whose signature is missing, does not hold or signs other data goes to review; nobody is declined for it. The signature proves the document was issued with that data, not the situation of the CPF or of the licence today.
+             * @enum {string}
+             */
+            issuer_signature?: "optional" | "required";
             /** @description address_proof only: how old the bill may be, in days (default 90). */
             max_age_days?: number;
             /**

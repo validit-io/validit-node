@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const http = require("node:http");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
+const { version } = require("../../package.json");
 
 module.exports = async function run(sdk, label) {
   const server = http.createServer((req, res) => {
@@ -11,7 +12,7 @@ module.exports = async function run(sdk, label) {
     req.on("data", (c) => (body += c));
     req.on("end", () => {
       assert.equal(req.headers.authorization, "Bearer sk_test_fumaca");
-      assert.match(req.headers["user-agent"], /^validit-node\/0\.1\.0 /);
+      assert.match(req.headers["user-agent"], new RegExp(`^validit-node/${version.replaceAll(".", "\\.")} `));
       if (req.method === "POST" && req.url === "/v1/verifications") {
         assert.ok(req.headers["idempotency-key"]);
         assert.deepEqual(JSON.parse(body), { external_user_id: "cliente-42" });
